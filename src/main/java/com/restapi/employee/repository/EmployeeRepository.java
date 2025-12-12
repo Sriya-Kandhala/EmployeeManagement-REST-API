@@ -27,16 +27,16 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
     List<Employee> findBySalaryBetween(double minSalary, double maxSalary);
 
-    @Query("SELECT new com.sathya.restapi.models.NameSalaryDTO(e.name, e.salary) FROM Employee e")
+    @Query("SELECT new com.restapi.employee.model.NameSalaryDTO(e.name, e.salary) FROM Employee e")
     List<NameSalaryDTO> findNameAndSalary();
 
-    @Query("SELECT new com.sathya.restapi.models.NameSalaryDTO(e.name, e.salary) FROM Employee e WHERE e.dept = :dept")
+    @Query("SELECT new com.restapi.employee.model.NameSalaryDTO(e.name, e.salary) FROM Employee e WHERE e.dept = :dept")
     List<NameSalaryDTO> findNameAndSalaryByDept(@Param("dept") String dept);
 
-    @Query("SELECT new com.sathya.restapi.models.DeptCountDTO(e.dept, COUNT(e)) FROM Employee e GROUP BY e.dept")
+    @Query("SELECT new com.restapi.employee.model.DeptCountDTO(e.dept, COUNT(e)) FROM Employee e GROUP BY e.dept")
     List<DeptCountDTO> findDeptEmployeeCount();
 
-    @Query("SELECT new com.sathya.restapi.models.DeptCountDTO(e.dept, COUNT(e)) FROM Employee e GROUP BY e.dept HAVING COUNT(e) > :minCount")
+    @Query("SELECT new com.restapi.employee.model.DeptCountDTO(e.dept, COUNT(e)) FROM Employee e GROUP BY e.dept HAVING COUNT(e) > :minCount")
     List<DeptCountDTO> findDeptWithMinEmployees(@Param("minCount") Long minCount);
 
     @Query("SELECT e FROM Employee e WHERE e.dept = :dept AND e.gender = :gender AND e.salary BETWEEN :minSalary AND :maxSalary")
